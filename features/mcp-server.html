@@ -90,6 +90,11 @@ xerahs-mcp --mcp-server --transport http --port 7890</code></pre>
             <li><code>annotate_image</code> writes a new file and does not launch the interactive editor.</li>
             <li>History IDs are row IDs from the SQLite history store, represented as strings.</li>
             <li>Only MCP-safe settings are exposed; uploader secrets are not returned.</li>
+            <li>The server runs on the official MCP C# SDK. Clients complete the standard <code>initialize</code> handshake (with <code>protocolVersion</code>, <code>capabilities</code> and <code>clientInfo</code>) and then send <code>notifications/initialized</code>.</li>
+            <li>Tool results are MCP content blocks with the result object repeated as <code>structuredContent</code>, for example <code>result.structuredContent.file_path</code>.</li>
+            <li>Templated resource URIs, such as <code>xerahs://history/{id}</code>, are listed by <code>resources/templates/list</code>.</li>
+            <li>Over stdio, keep stdin open until you have read each reply; closing stdin ends the session.</li>
+            <li>Over HTTP, a client that does not accept <code>text/event-stream</code> receives a plain JSON body; SDK clients receive SSE-framed replies.</li>
         </ul>
 
         <div class="mt-5">
